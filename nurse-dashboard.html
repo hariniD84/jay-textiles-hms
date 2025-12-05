@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurse Dashboard - Jay Textiles HMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Nurse Dashboard Page -->
+    <div id="nurse_dashboard" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#nurse_dashboard" class="active">Dashboard</a></li>
+                    <li><a href="#add_cycle">Add Cycle Entry</a></li>
+                    <li><a href="#cycle_entries">All Cycle Entries</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dashboard Header -->
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Nurse Dashboard</h1>
+                        <p>Welcome, <span id="nurse_name"></span></p>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-role">Nurse</span>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Cycle Tracking Stats</h3>
+                        <div style="font-size: 1.5em; margin: 10px 0;">
+                            <strong>Total Entries:</strong> <span id="total_entries">28</span><br>
+                            <strong>Girls Tracked:</strong> <span id="girls_tracked">24</span>
+                            <br><strong>Avg Cycle Length:</strong> <span id="avg_cycle">29</span> days
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <a href="#add_cycle" class="btn btn-primary">Add New Cycle Entry</a>
+                            <a href="#cycle_entries" class="btn btn-secondary">View All Entries</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Cycle Entries -->
+                <div class="card">
+                    <h3>Recent Cycle Entries</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket #</th>
+                                    <th>Name</th>
+                                    <th>Room</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent_cycles">
+                                <tr>
+                                    <td>123456</td>
+                                    <td>Sample Girl</td>
+                                    <td>5</td>
+                                    <td>2024-12-01</td>
+                                    <td>2024-12-05</td>
+                                    <td>
+                                        <button onclick="editCycle(1)" class="btn btn-secondary">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>234567</td>
+                                    <td>Another Girl</td>
+                                    <td>8</td>
+                                    <td>2024-11-28</td>
+                                    <td>2024-12-02</td>
+                                    <td>
+                                        <button onclick="editCycle(2)" class="btn btn-secondary">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>345678</td>
+                                    <td>Third Girl</td>
+                                    <td>12</td>
+                                    <td>2024-11-25</td>
+                                    <td>Ongoing</td>
+                                    <td>
+                                        <button onclick="editCycle(3)" class="btn btn-secondary">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Important Notes -->
+                <div class="card">
+                    <h3>Important Notes</h3>
+                    <ul style="line-height: 1.6;">
+                        <li><strong>Confidential Access:</strong> Cycle tracking data is strictly confidential and accessible only to nurses.</li>
+                        <li><strong>Monthly Reporting:</strong> The system automatically generates monthly summary reports for HR Admin.</li>
+                        <li><strong>Data Accuracy:</strong> Please ensure all dates are entered accurately for proper tracking.</li>
+                        <li><strong>Privacy:</strong> Individual cycle details are never shared - only summary statistics.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Cycle Entry Page -->
+    <div id="add_cycle" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#nurse_dashboard">Dashboard</a></li>
+                    <li><a href="#add_cycle" class="active">Add Cycle Entry</a></li>
+                    <li><a href="#cycle_entries">All Cycle Entries</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Add Cycle Entry Form -->
+            <div class="form-card">
+                <h2>Add Cycle Tracking Entry</h2>
+
+                <div id="cycle_message" class="message" style="display: none;"></div>
+
+                <div class="card" style="margin-bottom: 30px; background: #f8f9fa;">
+                    <h3>Important Notes</h3>
+                    <ul>
+                        <li>This information is strictly confidential and accessible only to nurses.</li>
+                        <li>Individual cycle details are never shared - only monthly summary statistics are reported.</li>
+                        <li>Please ensure accuracy in recording dates.</li>
+                    </ul>
+                </div>
+
+                <form id="cycleForm">
+                    <div class="form-group">
+                        <label for="girl_select">Select Girl:</label>
+                        <select id="girl_select" required>
+                            <option value="">Choose a girl...</option>
+                            <option value="123456">123456 - Sample Girl (Room 5)</option>
+                            <option value="234567">234567 - Another Girl (Room 8)</option>
+                            <option value="345678">345678 - Third Girl (Room 12)</option>
+                            <option value="456789">456789 - Fourth Girl (Room 15)</option>
+                            <option value="567890">567890 - Fifth Girl (Room 18)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cycle_start">Cycle Start Date:</label>
+                            <input type="date" id="cycle_start" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cycle_end">Cycle End Date (Optional):</label>
+                            <input type="date" id="cycle_end">
+                            <small style="color: #666; display: block; margin-top: 5px;">
+                                Leave empty if cycle is still ongoing
+                            </small>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">Add Cycle Entry</button>
+                        <a href="#nurse_dashboard" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Cycle Entries Page -->
+    <div id="cycle_entries" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#nurse_dashboard">Dashboard</a></li>
+                    <li><a href="#add_cycle">Add Cycle Entry</a></li>
+                    <li><a href="#cycle_entries" class="active">All Cycle Entries</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Cycle Entries Table -->
+            <div class="table-container">
+                <h2>All Cycle Tracking Entries</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket #</th>
+                            <th>Name</th>
+                            <th>Room</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Cycle Length</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all_cycles_table">
+                        <tr>
+                            <td>123456</td>
+                            <td>Sample Girl</td>
+                            <td>5</td>
+                            <td>2024-12-01</td>
+                            <td>2024-12-05</td>
+                            <td>5 days</td>
+                            <td>
+                                <button onclick="editCycle(1)" class="btn btn-secondary">Edit</button>
+                                <button onclick="deleteCycle(1)" class="btn btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>234567</td>
+                            <td>Another Girl</td>
+                            <td>8</td>
+                            <td>2024-11-28</td>
+                            <td>2024-12-02</td>
+                            <td>5 days</td>
+                            <td>
+                                <button onclick="editCycle(2)" class="btn btn-secondary">Edit</button>
+                                <button onclick="deleteCycle(2)" class="btn btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>345678</td>
+                            <td>Third Girl</td>
+                            <td>12</td>
+                            <td>2024-11-25</td>
+                            <td>Ongoing</td>
+                            <td>-</td>
+                            <td>
+                                <button onclick="editCycle(3)" class="btn btn-secondary">Edit</button>
+                                <button onclick="deleteCycle(3)" class="btn btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/nurse.js"></script>
+</body>
+</html>

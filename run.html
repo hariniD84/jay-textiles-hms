@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Run - Jay Textiles HMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            color: #333;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+        .demo-account {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Jay Textiles HMS - Static Website</h1>
+        <p><strong>How to Run:</strong></p>
+
+        <h2>Option 1: Direct Opening (Simplest)</h2>
+        <ol>
+            <li>Navigate to the <code>website</code> folder</li>
+            <li>Double-click <code>index.html</code></li>
+            <li>The website will open in your default browser</li>
+        </ol>
+        <a href="index.html" class="btn">Open HMS Website</a>
+
+        <h2>Option 2: Local Server (Recommended)</h2>
+        <p>For better functionality, use a local web server:</p>
+
+        <h3>Using Python (if installed):</h3>
+        <pre><code>cd website
+python -m http.server 8000</code></pre>
+        <p>Then open: <a href="http://localhost:8000" target="_blank">http://localhost:8000</a></p>
+
+        <h3>Using Node.js (if installed):</h3>
+        <pre><code>cd website
+npx serve</code></pre>
+        <p>Then open: <a href="http://localhost:5000" target="_blank">http://localhost:5000</a></p>
+
+        <h2>🔐 Demo Accounts</h2>
+        <div class="demo-account">
+            <h4>HR Admin</h4>
+            <p><strong>Email:</strong> admin@jaytextiles.com<br>
+            <strong>Password:</strong> admin123</p>
+        </div>
+
+        <div class="demo-account">
+            <h4>Welfare Manager</h4>
+            <p><strong>Email:</strong> welfare@jaytextiles.com<br>
+            <strong>Password:</strong> welfare123</p>
+        </div>
+
+        <div class="demo-account">
+            <h4>Nurse</h4>
+            <p><strong>Email:</strong> nurse@jaytextiles.com<br>
+            <strong>Password:</strong> nurse123</p>
+        </div>
+
+        <div class="demo-account">
+            <h4>Warden</h4>
+            <p><strong>Email:</strong> warden@jaytextiles.com<br>
+            <strong>Password:</strong> warden123</p>
+        </div>
+
+        <h2>📋 Features</h2>
+        <ul>
+            <li>✅ Role-based dashboards (Warden, Welfare Manager, HR Admin, Nurse)</li>
+            <li>✅ Leave request workflow simulation</li>
+            <li>✅ Confidential cycle tracking for nurses</li>
+            <li>✅ Report generation and export simulation</li>
+            <li>✅ Email notification simulation</li>
+            <li>✅ Local data storage (persists in browser)</li>
+        </ul>
+
+        <h2>📖 Documentation</h2>
+        <p>Read the full documentation: <a href="README.md">README.md</a></p>
+
+        <hr>
+        <p style="text-align: center; color: #666;">
+            <strong>Jay Textiles Unit 2 Girls' Hostel Management System</strong><br>
+            Static Website Demo Version
+        </p>
+    </div>
+</body>
+</html>

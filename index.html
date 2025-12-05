@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay Textiles HMS - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="container">
+            <div class="login-form">
+                <h1>Jay Textiles Unit 2 Girls' Hostel</h1>
+                <h2>Management System</h2>
+
+                <div id="message" class="message" style="display: none;"></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email ID:</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="role">Category:</label>
+                        <select id="role" required>
+                            <option value="">Select Category</option>
+                            <option value="warden">Warden</option>
+                            <option value="welfare_manager">Welfare Manager</option>
+                            <option value="nurse">Nurse</option>
+                            <option value="hr_admin">HR Admin</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+
+                <p>Demo Accounts Available | <a href="#" onclick="showDemoAccounts()">View Demo Accounts</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Accounts Modal -->
+    <div id="demoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDemoModal()">&times;</span>
+            <h3>Demo Accounts</h3>
+            <div class="demo-accounts">
+                <div class="demo-account">
+                    <h4>HR Admin</h4>
+                    <p>Email: admin@jaytextiles.com</p>
+                    <p>Password: admin123</p>
+                </div>
+                <div class="demo-account">
+                    <h4>Welfare Manager</h4>
+                    <p>Email: welfare@jaytextiles.com</p>
+                    <p>Password: welfare123</p>
+                </div>
+                <div class="demo-account">
+                    <h4>Nurse</h4>
+                    <p>Email: nurse@jaytextiles.com</p>
+                    <p>Password: nurse123</p>
+                </div>
+                <div class="demo-account">
+                    <h4>Warden</h4>
+                    <p>Email: warden@jaytextiles.com</p>
+                    <p>Password: warden123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include all dashboard pages -->
+    <div id="dashboard-container">
+        <!-- Warden Dashboard -->
+        <div id="warden_dashboard" class="page" style="display: none;">
+            <div class="container">
+                <nav class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#warden_dashboard" class="active">Dashboard</a></li>
+                        <li><a href="#leave_request">New Leave Request</a></li>
+                        <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                    </ul>
+                </nav>
+
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <div>
+                            <h1>Warden Dashboard</h1>
+                            <p>Welcome, <span id="warden_name"></span> (Ticket: <span id="warden_ticket"></span>)</p>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-role">Warden</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Your Information</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            <div><strong>Department:</strong> <span id="warden_department">SPG</span></div>
+                            <div><strong>Room Number:</strong> <span id="warden_room">5</span></div>
+                            <div><strong>Mobile:</strong> <span id="warden_mobile">9876543210</span></div>
+                            <div><strong>Shift Type:</strong> <span id="warden_shift">A</span></div>
+                            <div><strong>Agent Name:</strong> <span id="warden_agent">Sample Agent</span></div>
+                            <div><strong>Last Leave Date:</strong> <span id="warden_last_leave">2024-01-15</span></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Your Leave Requests</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Requested Dates</th>
+                                        <th>Status</th>
+                                        <th>Submitted</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="warden_requests">
+                                    <tr>
+                                        <td>2024-12-20 - 2024-12-25</td>
+                                        <td><span class="status-badge status-pending-welfare">Pending Welfare</span></td>
+                                        <td>2024-12-01</td>
+                                        <td><a href="#request_detail" class="btn btn-secondary">View Details</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leave Request Page -->
+        <div id="leave_request" class="page" style="display: none;">
+            <div class="container">
+                <nav class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#warden_dashboard">Dashboard</a></li>
+                        <li><a href="#leave_request" class="active">New Leave Request</a></li>
+                        <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                    </ul>
+                </nav>
+
+                <div class="form-card">
+                    <h2>Submit Leave Request</h2>
+                    <div id="request_message" class="message" style="display: none;"></div>
+
+                    <form id="leaveRequestForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="requested_start_date">Start Date:</label>
+                                <input type="date" id="requested_start_date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="requested_end_date">End Date:</label>
+                                <input type="date" id="requested_end_date" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><input type="checkbox" id="is_on_duty_request"> This is an On Duty Permission request</label>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                            <a href="#warden_dashboard" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welfare Manager Dashboard -->
+        <div id="welfare_manager_dashboard" class="page" style="display: none;">
+            <div class="container">
+                <nav class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#welfare_manager_dashboard" class="active">Dashboard</a></li>
+                        <li><a href="#welfare_requests">Pending Requests (2)</a></li>
+                        <li><a href="#welfare_reports">Reports</a></li>
+                        <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                    </ul>
+                </nav>
+
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <div>
+                            <h1>Welfare Manager Dashboard</h1>
+                            <p>Welcome, <span id="welfare_name"></span></p>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-role">Welfare Manager</span>
+                        </div>
+                    </div>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>Pending Requests</h3>
+                            <div style="font-size: 2em; color: #ffc107; margin: 10px 0;">2</div>
+                            <p>Requests awaiting your approval</p>
+                            <a href="#welfare_requests" class="btn btn-primary">View Requests</a>
+                        </div>
+
+                        <div class="card">
+                            <h3>Current Month Cycle Info</h3>
+                            <div style="font-size: 1.5em; margin: 10px 0;">
+                                <strong>Total Girls:</strong> 45<br>
+                                <strong>With Cycles:</strong> 32
+                            </div>
+                            <a href="#welfare_reports" class="btn btn-secondary">View Report</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HR Admin Dashboard -->
+        <div id="hr_admin_dashboard" class="page" style="display: none;">
+            <div class="container">
+                <nav class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#hr_admin_dashboard" class="active">Dashboard</a></li>
+                        <li><a href="#hr_approvals">Pending Approvals (1)</a></li>
+                        <li><a href="#hr_reports">Reports</a></li>
+                        <li><a href="#hr_all_requests">All Requests</a></li>
+                        <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                    </ul>
+                </nav>
+
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <div>
+                            <h1>HR Admin Dashboard</h1>
+                            <p>Welcome, <span id="hr_name"></span></p>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-role">HR Admin</span>
+                        </div>
+                    </div>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>Pending Approvals</h3>
+                            <div style="font-size: 2em; color: #fd7e14; margin: 10px 0;">1</div>
+                            <p>Requests awaiting final approval</p>
+                            <a href="#hr_approvals" class="btn btn-primary">Review Requests</a>
+                        </div>
+
+                        <div class="card">
+                            <h3>Current Month Cycle Info</h3>
+                            <div style="font-size: 1.5em; margin: 10px 0;">
+                                <strong>Total Girls:</strong> 45<br>
+                                <strong>With Cycles:</strong> 32
+                            </div>
+                            <a href="#hr_reports" class="btn btn-secondary">View Report</a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <a href="#hr_reports" class="btn btn-primary">Generate Shift Report</a>
+                            <button onclick="sendEmailReport()" class="btn btn-success">Send Email Report</button>
+                            <a href="#hr_all_requests" class="btn btn-secondary">View All Requests</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nurse Dashboard -->
+        <div id="nurse_dashboard" class="page" style="display: none;">
+            <div class="container">
+                <nav class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#nurse_dashboard" class="active">Dashboard</a></li>
+                        <li><a href="#add_cycle">Add Cycle Entry</a></li>
+                        <li><a href="#cycle_entries">All Cycle Entries</a></li>
+                        <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                    </ul>
+                </nav>
+
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <div>
+                            <h1>Nurse Dashboard</h1>
+                            <p>Welcome, <span id="nurse_name"></span></p>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-role">Nurse</span>
+                        </div>
+                    </div>
+
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3>Cycle Tracking Stats</h3>
+                            <div style="font-size: 1.5em; margin: 10px 0;">
+                                <strong>Total Entries:</strong> 28<br>
+                                <strong>Girls Tracked:</strong> 24<br>
+                                <strong>Avg Cycle Length:</strong> 29 days
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Quick Actions</h3>
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <a href="#add_cycle" class="btn btn-primary">Add New Cycle Entry</a>
+                                <a href="#cycle_entries" class="btn btn-secondary">View All Entries</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Important Notes</h3>
+                        <ul style="line-height: 1.6;">
+                            <li><strong>Confidential Access:</strong> Cycle tracking data is strictly confidential.</li>
+                            <li><strong>Monthly Reporting:</strong> Summary reports are sent to HR Admin.</li>
+                            <li><strong>Data Accuracy:</strong> Please ensure dates are entered correctly.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/warden.js"></script>
+    <script src="js/welfare.js"></script>
+    <script src="js/hr.js"></script>
+    <script src="js/nurse.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welfare Manager Dashboard - Jay Textiles HMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Welfare Manager Dashboard Page -->
+    <div id="welfare_manager_dashboard" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#welfare_manager_dashboard" class="active">Dashboard</a></li>
+                    <li><a href="#welfare_requests">Pending Requests (<span id="pending_count">2</span>)</a></li>
+                    <li><a href="#welfare_reports">Reports</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dashboard Header -->
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Welfare Manager Dashboard</h1>
+                        <p>Welcome, <span id="welfare_name"></span></p>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-role">Welfare Manager</span>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Pending Requests</h3>
+                        <div style="font-size: 2em; color: #ffc107; margin: 10px 0;">
+                            <span id="pending_requests">2</span>
+                        </div>
+                        <p>Requests awaiting your approval</p>
+                        <a href="#welfare_requests" class="btn btn-primary">View Requests</a>
+                    </div>
+
+                    <div class="card">
+                        <h3>Current Month Cycle Info</h3>
+                        <div style="font-size: 1.5em; margin: 10px 0;">
+                            <strong>Total Girls:</strong> <span id="total_girls">45</span><br>
+                            <strong>With Cycles:</strong> <span id="girls_with_cycles">32</span>
+                        </div>
+                        <a href="#welfare_reports" class="btn btn-secondary">View Report</a>
+                    </div>
+                </div>
+
+                <!-- Recent Pending Requests -->
+                <div class="card">
+                    <h3>Recent Pending Requests</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket #</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Room</th>
+                                    <th>Requested Dates</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent_requests">
+                                <tr>
+                                    <td>123456</td>
+                                    <td>Sample Warden</td>
+                                    <td>SPG</td>
+                                    <td>5</td>
+                                    <td>2024-12-20 - 2024-12-25</td>
+                                    <td><a href="#process_request" class="btn btn-success">Process</a></td>
+                                </tr>
+                                <tr>
+                                    <td>234567</td>
+                                    <td>Another Warden</td>
+                                    <td>PRE</td>
+                                    <td>8</td>
+                                    <td>2024-12-15 - 2024-12-18</td>
+                                    <td><a href="#process_request" class="btn btn-success">Process</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Requests Page -->
+    <div id="welfare_requests" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#welfare_manager_dashboard">Dashboard</a></li>
+                    <li><a href="#welfare_requests" class="active">Pending Requests</a></li>
+                    <li><a href="#welfare_reports">Reports</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Requests Table -->
+            <div class="table-container">
+                <h2>Pending Leave Requests</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket #</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Room</th>
+                            <th>Mobile</th>
+                            <th>Requested Dates</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending_requests_table">
+                        <tr>
+                            <td>123456</td>
+                            <td>Sample Warden</td>
+                            <td>SPG</td>
+                            <td>5</td>
+                            <td>9876543210</td>
+                            <td>2024-12-20 - 2024-12-25</td>
+                            <td><a href="#process_request" class="btn btn-success">Process</a></td>
+                        </tr>
+                        <tr>
+                            <td>234567</td>
+                            <td>Another Warden</td>
+                            <td>PRE</td>
+                            <td>8</td>
+                            <td>9876543211</td>
+                            <td>2024-12-15 - 2024-12-18</td>
+                            <td><a href="#process_request" class="btn btn-success">Process</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process Request Page -->
+    <div id="process_request" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#welfare_manager_dashboard">Dashboard</a></li>
+                    <li><a href="#welfare_requests">Pending Requests</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Process Request Form -->
+            <div class="form-card">
+                <h2>Process Leave Request</h2>
+
+                <div id="process_message" class="message" style="display: none;"></div>
+
+                <!-- Request Details -->
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3>Request Details</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div><strong>Ticket Number:</strong> <span id="req_ticket">123456</span></div>
+                        <div><strong>Name:</strong> <span id="req_name">Sample Warden</span></div>
+                        <div><strong>Department:</strong> <span id="req_dept">SPG</span></div>
+                        <div><strong>Room Number:</strong> <span id="req_room">5</span></div>
+                        <div><strong>Mobile:</strong> <span id="req_mobile">9876543210</span></div>
+                        <div><strong>Agent Name:</strong> <span id="req_agent">Sample Agent</span></div>
+                        <div><strong>Last Leave Date:</strong> <span id="req_last_leave">2024-01-15</span></div>
+                        <div><strong>Current Shift:</strong> <span id="req_shift">A</span></div>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <strong>Requested Dates:</strong> <span id="req_dates">2024-12-20 to 2024-12-25</span><br>
+                        <strong>On Duty Request:</strong> <span id="req_on_duty">No</span>
+                    </div>
+                </div>
+
+                <!-- Processing Form -->
+                <form id="processForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="place_name">Place Name:</label>
+                            <input type="text" id="place_name" required placeholder="Enter destination place">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reason">Reason:</label>
+                            <select id="reason" required>
+                                <option value="">Select Reason</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Family Emergency">Family Emergency</option>
+                                <option value="Marriage">Marriage</option>
+                                <option value="Education">Education</option>
+                                <option value="Vacation">Vacation</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="return_date">Expected Return Date:</label>
+                        <input type="date" id="return_date" required>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-success">Approve & Forward to HR</button>
+                        <a href="#welfare_requests" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Page -->
+    <div id="welfare_reports" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#welfare_manager_dashboard">Dashboard</a></li>
+                    <li><a href="#welfare_requests">Pending Requests</a></li>
+                    <li><a href="#welfare_reports" class="active">Reports</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Reports -->
+            <div class="dashboard">
+                <h2>Reports & Analytics</h2>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Shift Strength Report</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Shift</th>
+                                        <th>SPG</th>
+                                        <th>PRE</th>
+                                        <th>A/C</th>
+                                        <th>MAINT</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>A</td>
+                                        <td>12</td>
+                                        <td>8</td>
+                                        <td>6</td>
+                                        <td>4</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>B</td>
+                                        <td>10</td>
+                                        <td>7</td>
+                                        <td>5</td>
+                                        <td>3</td>
+                                        <td>25</td>
+                                    </tr>
+                                    <tr>
+                                        <td>C</td>
+                                        <td>8</td>
+                                        <td>6</td>
+                                        <td>4</td>
+                                        <td>2</td>
+                                        <td>20</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Cycle Tracking Summary</h3>
+                        <div style="font-size: 1.2em; line-height: 1.6;">
+                            <p><strong>Current Month:</strong> December 2024</p>
+                            <p><strong>Total Girls:</strong> 45</p>
+                            <p><strong>Girls with Cycles:</strong> 32</p>
+                            <p><strong>Percentage:</strong> 71%</p>
+                        </div>
+                        <button onclick="generateCycleReport()" class="btn btn-primary" style="margin-top: 15px;">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/welfare.js"></script>
+</body>
+</html>

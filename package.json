@@ -1,0 +1,29 @@
+{
+  "name": "jay-textiles-hms-static",
+  "version": "1.0.0",
+  "description": "Jay Textiles Unit 2 Girls' Hostel Management System - Static Website Version",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . --port 3000",
+    "deploy:netlify": "npx netlify-cli deploy --dir=. --prod",
+    "deploy:vercel": "npx vercel --prod",
+    "deploy:surge": "npx surge .",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1",
+    "netlify-cli": "^17.0.0",
+    "vercel": "^32.0.0",
+    "surge": "^0.23.1"
+  },
+  "keywords": [
+    "hms",
+    "hostel",
+    "management",
+    "static",
+    "website"
+  ],
+  "author": "Jay Textiles HMS Team",
+  "license": "ISC"
+}

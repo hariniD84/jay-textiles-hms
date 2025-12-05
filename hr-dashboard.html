@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Admin Dashboard - Jay Textiles HMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- HR Admin Dashboard Page -->
+    <div id="hr_admin_dashboard" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#hr_admin_dashboard" class="active">Dashboard</a></li>
+                    <li><a href="#hr_approvals">Pending Approvals (<span id="hr_pending_count">1</span>)</a></li>
+                    <li><a href="#hr_reports">Reports</a></li>
+                    <li><a href="#hr_all_requests">All Requests</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dashboard Header -->
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>HR Admin Dashboard</h1>
+                        <p>Welcome, <span id="hr_name"></span></p>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-role">HR Admin</span>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Pending Approvals</h3>
+                        <div style="font-size: 2em; color: #fd7e14; margin: 10px 0;">
+                            <span id="hr_pending">1</span>
+                        </div>
+                        <p>Requests awaiting final approval</p>
+                        <a href="#hr_approvals" class="btn btn-primary">Review Requests</a>
+                    </div>
+
+                    <div class="card">
+                        <h3>Current Month Cycle Info</h3>
+                        <div style="font-size: 1.5em; margin: 10px 0;">
+                            <strong>Total Girls:</strong> <span id="hr_total_girls">45</span><br>
+                            <strong>With Cycles:</strong> <span id="hr_girls_with_cycles">32</span>
+                        </div>
+                        <a href="#hr_reports" class="btn btn-secondary">View Report</a>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <a href="#hr_reports" class="btn btn-primary">Generate Shift Report</a>
+                        <button onclick="sendEmailReport()" class="btn btn-success">Send Email Report</button>
+                        <a href="#hr_all_requests" class="btn btn-secondary">View All Requests</a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <h3>Recent Activity</h3>
+                    <ul style="line-height: 1.6;">
+                        <li><strong>2024-12-05:</strong> Approved leave request for Ticket #123456</li>
+                        <li><strong>2024-12-04:</strong> Generated monthly cycle report</li>
+                        <li><strong>2024-12-03:</strong> Processed 3 pending requests</li>
+                        <li><strong>2024-12-02:</strong> Updated shift strength data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Approvals Page -->
+    <div id="hr_approvals" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#hr_admin_dashboard">Dashboard</a></li>
+                    <li><a href="#hr_approvals" class="active">Pending Approvals</a></li>
+                    <li><a href="#hr_reports">Reports</a></li>
+                    <li><a href="#hr_all_requests">All Requests</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Approvals Table -->
+            <div class="table-container">
+                <h2>Pending HR Approvals</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket #</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Requested Dates</th>
+                            <th>Place & Reason</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hr_pending_table">
+                        <tr>
+                            <td>123456</td>
+                            <td>Sample Warden</td>
+                            <td>SPG</td>
+                            <td>2024-12-20 - 2024-12-25</td>
+                            <td><strong>Home Town</strong><br><small>Personal</small></td>
+                            <td>
+                                <button onclick="approveRequest(123456)" class="btn btn-success">Approve</button>
+                                <button onclick="rejectRequest(123456)" class="btn btn-danger">Reject</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Page -->
+    <div id="hr_reports" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#hr_admin_dashboard">Dashboard</a></li>
+                    <li><a href="#hr_approvals">Pending Approvals</a></li>
+                    <li><a href="#hr_reports" class="active">Reports</a></li>
+                    <li><a href="#hr_all_requests">All Requests</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- Reports -->
+            <div class="dashboard">
+                <h2>HR Reports & Analytics</h2>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Shift Strength Report</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Shift</th>
+                                        <th>SPG</th>
+                                        <th>PRE</th>
+                                        <th>A/C</th>
+                                        <th>MAINT</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>A</td>
+                                        <td>12</td>
+                                        <td>8</td>
+                                        <td>6</td>
+                                        <td>4</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>B</td>
+                                        <td>10</td>
+                                        <td>7</td>
+                                        <td>5</td>
+                                        <td>3</td>
+                                        <td>25</td>
+                                    </tr>
+                                    <tr>
+                                        <td>C</td>
+                                        <td>8</td>
+                                        <td>6</td>
+                                        <td>4</td>
+                                        <td>2</td>
+                                        <td>20</td>
+                                    </tr>
+                                    <tr>
+                                        <td>D</td>
+                                        <td>5</td>
+                                        <td>4</td>
+                                        <td>3</td>
+                                        <td>1</td>
+                                        <td>13</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button onclick="exportShiftReport()" class="btn btn-primary" style="margin-top: 15px;">Export Report</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Cycle Tracking Report</h3>
+                        <div style="font-size: 1.2em; line-height: 1.6;">
+                            <p><strong>Report Period:</strong> December 2024</p>
+                            <p><strong>Total Girls:</strong> 45</p>
+                            <p><strong>Girls with Cycles:</strong> 32</p>
+                            <p><strong>Compliance Rate:</strong> 71%</p>
+                            <p><strong>Last Updated:</strong> 2024-12-05</p>
+                        </div>
+                        <button onclick="exportCycleReport()" class="btn btn-primary" style="margin-top: 15px;">Export Report</button>
+                    </div>
+                </div>
+
+                <!-- Email Status -->
+                <div class="card">
+                    <h3>Email Report Status</h3>
+                    <p>Reports are automatically emailed to: <strong>harinidhanush02@gmail.com</strong></p>
+                    <p>Last email sent: <span id="last_email">2024-12-05 14:30</span></p>
+                    <button onclick="sendEmailReport()" class="btn btn-success">Send Report Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Requests Page -->
+    <div id="hr_all_requests" class="page" style="display: none;">
+        <div class="container">
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#hr_admin_dashboard">Dashboard</a></li>
+                    <li><a href="#hr_approvals">Pending Approvals</a></li>
+                    <li><a href="#hr_reports">Reports</a></li>
+                    <li><a href="#hr_all_requests" class="active">All Requests</a></li>
+                    <li><a href="#" onclick="hmsApp.logout()">Logout</a></li>
+                </ul>
+            </nav>
+
+            <!-- All Requests Table -->
+            <div class="table-container">
+                <h2>All Leave Requests</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket #</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Requested Dates</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all_requests_table">
+                        <tr>
+                            <td>123456</td>
+                            <td>Sample Warden</td>
+                            <td>SPG</td>
+                            <td>2024-12-20 - 2024-12-25</td>
+                            <td><span class="status-badge status-pending-hr">Pending HR</span></td>
+                            <td>2024-12-01</td>
+                            <td>
+                                <button onclick="approveRequest(123456)" class="btn btn-success">Approve</button>
+                                <button onclick="rejectRequest(123456)" class="btn btn-danger">Reject</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>234567</td>
+                            <td>Another Warden</td>
+                            <td>PRE</td>
+                            <td>2024-11-10 - 2024-11-15</td>
+                            <td><span class="status-badge status-approved">Approved</span></td>
+                            <td>2024-11-01</td>
+                            <td>View Details</td>
+                        </tr>
+                        <tr>
+                            <td>345678</td>
+                            <td>Third Warden</td>
+                            <td>A/C</td>
+                            <td>2024-10-05 - 2024-10-10</td>
+                            <td><span class="status-badge status-rejected">Rejected</span></td>
+                            <td>2024-10-01</td>
+                            <td>View Details</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/hr.js"></script>
+</body>
+</html>
